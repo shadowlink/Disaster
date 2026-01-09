@@ -17,7 +17,15 @@ const contactForm = document.querySelector(".contact-form");
 if (contactForm) {
   contactForm.addEventListener("submit", function (e) {
     e.preventDefault();
-    alert("¡Gracias por tu mensaje! (Esta es solo una demo)");
+    const mensajes = [
+      "¡Mensaje recibido! 🚀",
+      "¡Gracias por escribirnos! 💡",
+      "¡Te contactaremos pronto! ⚡",
+      "¡Excelente! Tu mensaje fue enviado 🎯",
+    ];
+    const mensajeAleatorio =
+      mensajes[Math.floor(Math.random() * mensajes.length)];
+    alert(mensajeAleatorio + " (Esta es solo una demo)");
     this.reset();
   });
 }
