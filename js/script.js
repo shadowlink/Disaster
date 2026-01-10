@@ -1,3 +1,14 @@
+// Funcionalidad del botón hero
+const heroButton = document.querySelector(".hero .btn-primary");
+if (heroButton) {
+  heroButton.addEventListener("click", function () {
+    const servicesSection = document.querySelector("#servicios");
+    if (servicesSection) {
+      servicesSection.scrollIntoView({ behavior: "smooth" });
+    }
+  });
+}
+
 // Smooth scroll para los enlaces del navegador
 document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
   anchor.addEventListener("click", function (e) {
@@ -12,21 +23,29 @@ document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
   });
 });
 
-// Manejo del formulario de contacto
+// Manejo del formulario de contacto con validación
 const contactForm = document.querySelector(".contact-form");
 if (contactForm) {
   contactForm.addEventListener("submit", function (e) {
     e.preventDefault();
-    const mensajes = [
-      "¡Mensaje recibido! 🚀",
-      "¡Gracias por escribirnos! 💡",
-      "¡Te contactaremos pronto! ⚡",
-      "¡Excelente! Tu mensaje fue enviado 🎯",
-    ];
-    const mensajeAleatorio =
-      mensajes[Math.floor(Math.random() * mensajes.length)];
-    alert(mensajeAleatorio + " (Esta es solo una demo)");
-    this.reset();
+
+    // Validar campos
+    const inputs = this.querySelectorAll("input, textarea");
+    let isValid = true;
+    inputs.forEach((input) => {
+      if (!input.value.trim()) {
+        isValid = false;
+      }
+    });
+
+    if (isValid) {
+      alert(
+        "✉️ Formulario enviado con éxito. Nos pondremos en contacto pronto."
+      );
+      this.reset();
+    } else {
+      alert("⚠️ Por favor, completa todos los campos.");
+    }
   });
 }
 
@@ -52,4 +71,7 @@ document.querySelectorAll(".service-card").forEach((card) => {
   observer.observe(card);
 });
 
-console.log("Demo de Disaster cargada correctamente ✓");
+// Mostrar hora de carga
+const tiempoCarga = new Date().toLocaleTimeString();
+console.log(`🌟 Disaster Demo - Cargado a las ${tiempoCarga}`);
+console.log("Versión: 1.0.0 - Rama de desarrollo");
